@@ -4,7 +4,7 @@
 
 ## Chạy ứng dụng
 
-Cần cài **JDK 17+** và **Maven 3.8+**. Từ thư mục dự án, chạy:
+Cần cài **JDK 25** và **Maven 3.8+**. Từ thư mục dự án, chạy:
 
 ```powershell
 mvn spring-boot:run
