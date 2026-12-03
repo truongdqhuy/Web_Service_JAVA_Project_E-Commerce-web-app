@@ -10,6 +10,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,7 +30,8 @@ public class StoreController {
             new Product(5, "Bàn phím cơ KeyLab K87 RGB", "Phụ kiện", money(1590000), money(1990000), "Bàn phím cơ gọn gàng, đèn RGB.", 45),
             new Product(6, "Card đồ họa GeForce RTX 5070 Twin", "Linh kiện PC", money(18990000), BigDecimal.ZERO, "Card đồ họa hiệu năng cao cho PC.", 8),
             new Product(7, "Chuột không dây AirClick Pro", "Phụ kiện", money(890000), money(1090000), "Chuột không dây tiện dụng, pin lâu.", 60),
-            new Product(8, "Laptop WorkMate 15 — Ryzen 7, 16GB", "Laptop", money(21990000), money(23990000), "Laptop đa nhiệm cho học tập và công việc.", 10)
+            new Product(8, "Laptop WorkMate 15 — Ryzen 7, 16GB", "Laptop", money(21990000), money(23990000), "Laptop đa nhiệm cho học tập và công việc.", 10),
+            new Product(9, "Router Mesh AirWave Wi-Fi 7", "Thiết bị mạng", money(2890000), money(3290000), "Router Wi-Fi 7 mesh cho kết nối ổn định trong nhà.", 18)
     );
     private final AtomicLong orderIds = new AtomicLong(1000);
     private final Map<Long, StoreOrder> orders = new ConcurrentHashMap<>();
@@ -39,6 +41,13 @@ public class StoreController {
 
     @GetMapping("/health")
     public Map<String, String> health() { return Map.of("status", "ok", "service", "huy-thien-store"); }
+
+    @GetMapping("/orders/{id}")
+    public StoreOrder order(@PathVariable long id) {
+        StoreOrder order = orders.get(id);
+        if (order == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy đơn hàng " + id);
+        return order;
+    }
 
     @PostMapping("/orders")
     @ResponseStatus(HttpStatus.CREATED)
