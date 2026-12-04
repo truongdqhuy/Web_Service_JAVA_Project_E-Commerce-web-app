@@ -15,7 +15,8 @@ Mở `http://localhost:9999`. Spring Boot phục vụ giao diện và API cùng 
 ## API mẫu
 
 - `GET /api/health` — trạng thái dịch vụ.
-- `GET /api/products` — danh sách sản phẩm demo.
+- `GET /api/products` — danh sách sản phẩm và tồn kho từ SQLite.
+- `GET /api/categories` — danh sách danh mục.
 - `POST /api/orders` — tạo đơn hàng; cần `customerName`, `phone`, `address` và `items` (mỗi dòng gồm `productId`, `quantity`).
 
 Ví dụ body đặt hàng:
@@ -29,7 +30,7 @@ Ví dụ body đặt hàng:
 }
 ```
 
-Đơn hàng hiện được lưu trong bộ nhớ để minh họa luồng REST; dữ liệu sẽ mất khi khởi động lại server. Giỏ hàng demo được lưu trong `localStorage` của trình duyệt. Bước tiếp theo cho đồ án có thể là thay kho dữ liệu mẫu bằng MySQL, bổ sung đăng nhập và quản lý đơn hàng.
+Sản phẩm và đơn hàng lưu trong SQLite. Giỏ hàng demo được lưu trong `localStorage` của trình duyệt.
 
 ## Các trang trong ứng dụng
 
@@ -40,4 +41,15 @@ Ví dụ body đặt hàng:
 
 Các route dùng hash để Spring Boot phục vụ cùng một trang: `#/products`, `#/cart`, `#/checkout`, `#/track-order`, `#/account`, `#/favorites`, `#/pc-builder`, `#/news`, `#/support`, `#/policy`, `#/about`.
 
-API tra cứu đơn: `GET /api/orders/{id}`. Tài khoản, yêu thích và giỏ hàng hiện là demo phía trình duyệt; chưa có xác thực hoặc cơ sở dữ liệu bền vững.
+API tra cứu đơn: `GET /api/orders/{id}`. Tài khoản, yêu thích và giỏ hàng hiện là demo phía trình duyệt; chưa có xác thực máy chủ.
+
+## SQLite và dữ liệu mẫu
+
+Khởi động lần đầu tự tạo schema và nạp 6 danh mục, 44 sản phẩm (có cả mặt hàng hết kho) và 20 đơn hàng hư cấu với 5 trạng thái. Thử tra cứu mã đơn từ `1001` đến `1020`. Các lần khởi động sau giữ nguyên đơn và tồn kho đã cập nhật.
+
+File mặc định là `./data/store.db`. Có thể đặt file ở ổ cục bộ ngoài thư mục đồng bộ bằng biến `STORE_DB_PATH`. Ví dụ PowerShell:
+
+```powershell
+$env:STORE_DB_PATH = Join-Path $env:LOCALAPPDATA "HuyThienStore/store.db"
+mvn spring-boot:run
+```

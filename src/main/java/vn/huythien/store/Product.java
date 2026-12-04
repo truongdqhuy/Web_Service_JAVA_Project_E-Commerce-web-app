@@ -9,5 +9,10 @@ public record Product(
         BigDecimal price,
         BigDecimal oldPrice,
         String description,
-        int stock
+        int stock,
+        String type,
+        String icon,
+        String badge,
+        double rating,
+        int reviews
 ) { }
