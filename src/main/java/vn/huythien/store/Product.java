@@ -14,5 +14,6 @@ public record Product(
         String icon,
         String badge,
         double rating,
-        int reviews
+        int reviews,
+        String imageUrl
 ) { }

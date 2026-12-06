@@ -29,7 +29,8 @@ public class StoreService {
                 row.getString("category"), BigDecimal.valueOf(row.getLong("price")),
                 BigDecimal.valueOf(row.getLong("old_price")), row.getString("description"),
                 row.getInt("stock"), row.getString("type"), row.getString("icon"),
-                row.getString("badge"), row.getDouble("rating"), row.getInt("reviews")));
+                row.getString("badge"), row.getDouble("rating"), row.getInt("reviews"),
+                row.getString("image_url")));
     }
 
     public List<Category> categories() {

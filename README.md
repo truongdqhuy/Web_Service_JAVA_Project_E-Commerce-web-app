@@ -36,16 +36,16 @@ Sản phẩm và đơn hàng lưu trong SQLite. Giỏ hàng demo được lưu t
 
 - Trang chủ, danh mục/tìm kiếm, chi tiết sản phẩm và ưu đãi.
 - Giỏ hàng, thanh toán demo, xác nhận đơn và tra cứu trạng thái.
-- Tài khoản demo, danh sách yêu thích và công cụ gợi ý ráp PC.
+- Đăng ký/đăng nhập tài khoản, hồ sơ khách hàng, danh sách yêu thích và công cụ gợi ý ráp PC.
 - Tin công nghệ, giới thiệu Huy Thiện, hỗ trợ và chính sách mua hàng.
 
 Các route dùng hash để Spring Boot phục vụ cùng một trang: `#/products`, `#/cart`, `#/checkout`, `#/track-order`, `#/account`, `#/favorites`, `#/pc-builder`, `#/news`, `#/support`, `#/policy`, `#/about`.
 
-API tra cứu đơn: `GET /api/orders/{id}`. Tài khoản, yêu thích và giỏ hàng hiện là demo phía trình duyệt; chưa có xác thực máy chủ.
+API tra cứu đơn: `GET /api/orders/{id}`. Tài khoản được lưu trong SQLite; mật khẩu được băm bằng PBKDF2 và phiên đăng nhập dùng token có hạn 30 ngày. Yêu thích và giỏ hàng vẫn lưu trong trình duyệt.
 
-## SQLite và dữ liệu mẫu
+## SQLite và dữ liệu
 
-Khởi động lần đầu tự tạo schema và nạp 6 danh mục, 44 sản phẩm (có cả mặt hàng hết kho) và 20 đơn hàng hư cấu với 5 trạng thái. Thử tra cứu mã đơn từ `1001` đến `1020`. Các lần khởi động sau giữ nguyên đơn và tồn kho đã cập nhật.
+Khi khởi động, ứng dụng chỉ tạo cấu trúc bảng; không nạp danh mục, sản phẩm hay đơn hàng mẫu. Danh mục và sản phẩm trên giao diện được tải từ SQLite qua API. Hãy nhập dữ liệu thật vào các bảng `categories` và `products`; tài khoản được tạo từ trang đăng ký và đơn hàng được ghi khi khách checkout.
 
 File mặc định là `./data/store.db`. Có thể đặt file ở ổ cục bộ ngoài thư mục đồng bộ bằng biến `STORE_DB_PATH`. Ví dụ PowerShell:
 
