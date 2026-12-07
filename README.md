@@ -45,7 +45,7 @@ API tra cứu đơn: `GET /api/orders/{id}`. Tài khoản được lưu trong SQ
 
 ## SQLite và dữ liệu
 
-Khi khởi động, ứng dụng chỉ tạo cấu trúc bảng; không nạp danh mục, sản phẩm hay đơn hàng mẫu. Danh mục và sản phẩm trên giao diện được tải từ SQLite qua API. Hãy nhập dữ liệu thật vào các bảng `categories` và `products`; tài khoản được tạo từ trang đăng ký và đơn hàng được ghi khi khách checkout.
+Khi khởi động trên database chưa có sản phẩm, ứng dụng nạp một danh mục Laptop và sản phẩm demo Xiaomi Book Pro 14 2026 từ `src/main/resources/data.sql`. Ba ảnh có sẵn trong `src/main/resources/static/images/xiaomi-book-pro-14/` được hiển thị trong trang chi tiết; dữ liệu mẫu được nạp lặp lại an toàn và không ghi đè danh mục sản phẩm đã có. Tài khoản được tạo từ trang đăng ký và đơn hàng được ghi khi khách checkout.
 
 File mặc định là `./data/store.db`. Có thể đặt file ở ổ cục bộ ngoài thư mục đồng bộ bằng biến `STORE_DB_PATH`. Ví dụ PowerShell:
 

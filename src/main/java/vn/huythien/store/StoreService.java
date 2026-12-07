@@ -21,16 +21,39 @@ public class StoreService {
     }
 
     public List<Product> products() {
-        return jdbc.query("""
-                SELECT p.*, c.name AS category
-                FROM products p JOIN categories c ON c.id = p.category_id
-                ORDER BY p.id
-                """, (row, index) -> new Product(row.getLong("id"), row.getString("name"),
-                row.getString("category"), BigDecimal.valueOf(row.getLong("price")),
-                BigDecimal.valueOf(row.getLong("old_price")), row.getString("description"),
-                row.getInt("stock"), row.getString("type"), row.getString("icon"),
-                row.getString("badge"), row.getDouble("rating"), row.getInt("reviews"),
-                row.getString("image_url")));
+        Map<Long, Product> products = new LinkedHashMap<>();
+        jdbc.query("""
+                SELECT p.*, c.name AS category, pi.image_url AS gallery_image
+                FROM products p
+                JOIN categories c ON c.id = p.category_id
+                LEFT JOIN product_images pi ON pi.product_id = p.id
+                ORDER BY p.id, pi.sort_order, pi.id
+                """, row -> {
+            long id = row.getLong("id");
+            Product product = products.get(id);
+            if (product == null) {
+                product = new Product(id, row.getString("name"), row.getString("category"),
+                        BigDecimal.valueOf(row.getLong("price")), BigDecimal.valueOf(row.getLong("old_price")),
+                        row.getString("description"), row.getInt("stock"), row.getString("type"),
+                        row.getString("icon"), row.getString("badge"), row.getDouble("rating"),
+                        row.getInt("reviews"), row.getString("image_url"), new ArrayList<>());
+                products.put(id, product);
+            }
+            String galleryImage = row.getString("gallery_image");
+            if (galleryImage != null && !galleryImage.isBlank()) {
+                product.imageUrls().add(galleryImage);
+            }
+        });
+
+        return products.values().stream().map(product -> {
+            if (product.imageUrls().isEmpty() && product.imageUrl() != null && !product.imageUrl().isBlank()) {
+                product.imageUrls().add(product.imageUrl());
+            }
+            return new Product(product.id(), product.name(), product.category(), product.price(),
+                    product.oldPrice(), product.description(), product.stock(), product.type(), product.icon(),
+                    product.badge(), product.rating(), product.reviews(), product.imageUrl(),
+                    List.copyOf(product.imageUrls()));
+        }).toList();
     }
 
     public List<Category> categories() {

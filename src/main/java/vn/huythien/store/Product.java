@@ -1,6 +1,7 @@
 package vn.huythien.store;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public record Product(
         long id,
@@ -15,5 +16,6 @@ public record Product(
         String badge,
         double rating,
         int reviews,
-        String imageUrl
+        String imageUrl,
+        List<String> imageUrls
 ) { }
